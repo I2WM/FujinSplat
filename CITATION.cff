@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "FujinSplat"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Chang
+    given-names: Gengjia
+  - family-names: Cui
+    given-names: Ziteng
+  - family-names: Liu
+    given-names: Shuhong
+repository-code: "https://github.com/I2WM/FujinSplat"
+url: "https://i2wm.github.io/FujinSplat/"
+preferred-citation:
+  type: article
+  title: "FujinSplat: Seeing Through Smoke with RAW-Domain Novel-View Synthesis"
+  authors:
+    - family-names: Chang
+      given-names: Gengjia
+    - family-names: Cui
+      given-names: Ziteng
+    - family-names: Liu
+      given-names: Shuhong
+  journal: "arXiv preprint arXiv:2609.06017"
+  year: 2026
+  doi: "10.48550/arXiv.2609.06017"
+  url: "https://arxiv.org/abs/2609.06017"

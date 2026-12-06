@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fujinsplat"
+version = "0.1.0"
+description = "FujinSplat: smoke removal in linear RAW and Gaussian splatting of the corrected views"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT, except fujinsplat/gs (Gaussian-Splatting License, non-commercial)" }
+authors = [{ name = "Gengjia Chang" }, { name = "Ziteng Cui" }, { name = "Shuhong Liu" }]
+# PyTorch and the CUDA extensions of 3D Gaussian splatting are installed separately (see the README);
+# requirements.txt pins the versions the code was run with.
+dependencies = [
+  "numpy>=1.24,<2",
+  "scipy>=1.10",
+  "scikit-image>=0.21",
+  "lpips>=0.1.4",
+  "Pillow>=9",
+  "plyfile>=1.0",
+]
+
+[project.urls]
+Homepage = "https://i2wm.github.io/FujinSplat/"
+Paper = "https://arxiv.org/abs/2609.06017"
+Repository = "https://github.com/I2WM/FujinSplat"
+
+[tool.setuptools.packages.find]
+include = ["fujinsplat*"]
+
+[tool.setuptools.package-data]
+fujinsplat = ["assets/*.npz", "assets/*.json", "gs/LICENSE.md"]

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+runs/
+*.pt
+*.pth
+*.npy
+!fujinsplat/assets/*
