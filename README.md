@@ -64,7 +64,7 @@ the evaluation protocol.
 | Project page | Fly-throughs, findings, the method step by step, the methods at the same novel views | [Explore FujinSplat](https://i2wm.github.io/FujinSplat/) |
 | Paper | arXiv:2609.06017 | [Read the paper](https://arxiv.org/abs/2609.06017) |
 | Video | Narrated overview of the paper | [Watch the video](https://i2wm.github.io/FujinSplat/#video) |
-| Simulator and simulated pairs | Light-aware smoke simulation in camera RAW, and the training pairs of the eight folds | Coming soon |
+| Smoke simulation scripts | Light-aware smoke synthesis in camera RAW | [Source](simulation/) · [Commands](#generate-simulated-pairs) |
 
 <a id="installation"></a>
 
@@ -98,6 +98,25 @@ Verified stack: Python 3.9, PyTorch 2.0.1 + CUDA 11.8, NumPy 1.26, on NVIDIA V10
 <a id="usage"></a>
 
 ## 🚀 Usage
+
+### Generate simulated pairs
+
+The [simulation scripts](simulation/) contain the generation code for the eight folds. Running them requires
+the original simulator helpers `am_lib` and `conv_srgb` on `PYTHONPATH`, with the helper paths configured for
+your experiment workspace. That workspace supplies the calibrated `real_bank.json`, fold content and validation
+lists, and preprocessed RAW images, HDRI crops, and depth maps.
+
+```bash
+export PYTHONPATH="/absolute/path/to/simulator_helpers${PYTHONPATH:+:$PYTHONPATH}"
+python simulation/gen_tied.py --mode fold --fold Hinoki --n 1500 --out "$PWD/runs/simulation/Hinoki"
+python simulation/gen_f8.py --mode fold --fold Akikaze --n 1500 --out "$PWD/runs/simulation/Akikaze"
+```
+
+Use `gen_f8.py` for Akikaze, Futaba, Koharu, Midori, Natsume, Shirohana, and Tsubaki. Each command writes
+per-pair images, RAW labels, and metadata. The training script takes a packed fold in the format described
+in [simdata.py](fujinsplat/simdata.py).
+
+### Train, reconstruct, and evaluate
 
 A scene goes through five steps. Training is cross-validated by scene: the network that corrects a scene is trained
 on the simulated pairs of the fold in which that scene is held out.
